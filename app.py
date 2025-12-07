@@ -1,0 +1,20 @@
+from flask import Flask, render_template, request
+import random
+import string
+
+app = Flask(__name__)
+
+def generate_password(length):
+    values = string.ascii_letters + string.digits + string.punctuation
+    return "".join(random.choice(values) for _ in range(length))
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    password = ""
+    if request.method == "POST":
+        length = int(request.form["length"])
+        password = generate_password(length)
+    return render_template("index.html", password=password)
+
+if __name__ == "__main__":
+    app.run(debug=True)
